@@ -164,6 +164,7 @@ used to expose a port for consumer to access the application running inside the 
 
 # build a custom image
 # > docker image build -t <image name>:<image tag> <context>
+# -t = tag
 > docker image build -t myimage .
 
 # login with docker credentials

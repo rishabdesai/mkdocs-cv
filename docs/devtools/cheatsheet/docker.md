@@ -199,6 +199,8 @@ used to expose a port for consumer to access the application running inside the 
 
 # start initializing the swarm
 > docker swarm init
+- use --advertise-addr when a node has multiple active network interfaces, so Swarm doesn't guess the wrong IP address for node-to-node communication.
+> docker swarm init --advertise-addr <<ip-address>>
 
 # remove the current node from the cluster
 > docker swarm leave --force

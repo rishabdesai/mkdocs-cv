@@ -4,6 +4,7 @@
 
 > Docker is an open source platform that enables developers to build & deploy containers that combines application source code with OS, libraries and dependencies required to run that code.
 
+
 ## Docker Objects
 
 - Images: read only template with instructions for crating docker containers.
@@ -13,8 +14,48 @@
 - Registry: private or public collection of docker images
 - Service: used to deploy application in a docker multi node cluster
 
+### Docker workflow
+
+```bash
+Build (Dockerfile to image) 
+- Docker image build
+- turn the code, dependencies and dockerfile into an image
+
+Ship (image to registry)
+- docker image push /pull
+- store the image in registry and tag it so others can pull it.
+
+Run (image to Container)
+- docker container run
+- start containers from the image on any machine with docker.
+```
+
+### Docker echosystem
+
+```docker
+docker engine : The background service (dockerd) that builds images and runs containers.
+
+docker cli: the docker command you type. It talks to engine through an API
+
+docker desktop: an app for windows that buldles the engine, CLI and graphical dashboard.
+
+docker hub: public registry for images.
+
+docker compose: defines and runs multi-container applications from one YAML file.
+
+buildkit: the build engine behind docker build, with smarter caching and parallel steps.
+
+```
+## Docker versionand System info
+```docker
+docker --version 
+docker system info
+```
+
 ### Image Commands
 
+- image = readonly templates used to create containers
+  
 ```docker
 
 # get the list of images available on the machine
@@ -200,7 +241,7 @@ used to expose a port for consumer to access the application running inside the 
 # start initializing the swarm
 > docker swarm init
 - use --advertise-addr when a node has multiple active network interfaces, so Swarm doesn't guess the wrong IP address for node-to-node communication.
-> docker swarm init --advertise-addr <<ip-address>>
+> docker swarm init --advertise-addr <ip-address>
 
 # remove the current node from the cluster
 > docker swarm leave --force
@@ -310,6 +351,37 @@ used to expose a port for consumer to access the application running inside the 
 > docker stack rm myapp
 
 
+```
+
+
+
+### Misc commpands
+
+```bash
+if name of 'Dockerfile' is changed to 'myDockerfile'
+
+docker image build -t myapp . --file myDockerFile
+
+
+#check build cache
+docker system df
+
+# remove all build cache
+docker builder prune --all
+
+```
+
+```bash
+### Layer hygiene
+1. Order of the cache - copy requirements.txt and install first, then copy source code.
+Example: 
+COPY requirements.txt
+RUN pip install -r requirements.txt
+COPY app/ . /app/
+
+2. Do not keep the pip's cache
+Example:
+RUN pip install --no-cache-dir -r requirements.ext
 ```
 
 [:material-arrow-left: Back to CheatSheets](/devtools/cheatsheet/)

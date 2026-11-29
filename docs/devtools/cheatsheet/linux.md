@@ -13,6 +13,32 @@ There are different versions of UNIX. Most popular flavor is LINUX. As Linux is 
 Linux is designed by Linus Torvalds in 1990’s and dedicated to open source community. It is also referred as GNU/Linux as it is based on a modified version of GNU (GNU = recursive acronym “GNU is not Unix”)
 
 ```sh
+#To show Linux distribution name, version, and codename.
+lsb_relase -a
+
+#Displays the operating system's name and version details from its system file.
+cat /etc/os-release
+
+#Prints Linux kernel version, system hostname, and hardware architecture
+uname -a
+
+#Displays your system's hostname, operating system, kernel version, and hardware architecture in one clean summary.
+hostnamectl
+
+```
+### Get Hardware Specs
+
+```bash
+lscpu  #Prints detailed information about your CPU architecture, cores, threads, and processor speed.
+
+free -h. #Shows your total, used, and available RAM and swap memory in a human-readable format.
+
+df -h. #Displays disk space usage and available storage for all mounted drives and partitions.
+
+lsblk. #Lists all connected storage devices, hard drives, and partitions in a clean tree format.
+```
+
+```sh
 ls          #list the files/directories
 ls -a       #list the files/directories including hidden files.
 ls -l       #list the files/directories in long format.

@@ -51,6 +51,13 @@ or
 git status -s
 ( M = modified, A = added, ?? = untracked)
 
+• A_ (Added, Unmodified locally): You created a new file and ran git add to stage it. You have not made any further edits to it since staging.
+• M_ (Modified, Unmodified locally): You edited an existing tracked file and ran git add to stage those changes. No newer edits exist in your working directory.
+• _M (Unstaged Modification): You edited an existing tracked file locally, but you have not staged it with git add yet.
+• MM (Modified in Both): You edited a file, staged it with git add, and then edited the file again locally. The first set of changes is staged, while the newer changes are unstaged.
+• ?? (Untracked): A brand-new file exists in your folder that Git has never tracked or staged.
+
+
 6. To commit the changes :
 
 git commit -m "first commit"

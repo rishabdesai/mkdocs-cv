@@ -353,7 +353,19 @@ used to expose a port for consumer to access the application running inside the 
 
 ```
 
+### Docker network
+```bash
+#check existing networks
+docker network ls
 
+#create new network
+docker network create mynetwork
+
+#use in creation of container
+docker container run -itd --name container1 --network mynetwork busybox
+
+
+```
 
 ### Misc commpands
 

@@ -222,9 +222,11 @@ git log
 
 git log --oneline
 
-git log --online --graph
+git log --oneline --graph
 
-git log --online --graph --decorate
+git log --oneline --graph --color
+
+git log --oneline --graph --decorate
 ```
 
 ```
